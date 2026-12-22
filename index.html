@@ -81,16 +81,10 @@ video{display:block;width:100%}
 @media (min-width:600px) and (max-width:999px),(min-width:600px) and (max-aspect-ratio:1/1){
 .hero{min-height:0;padding-top:calc(56.25vw - 15vw)}.sky{inset:0 0 auto;height:56.25vw}
 .sky::after{background:linear-gradient(#0b0c0f00 45%,#0b0c0f)}.hero h1{font-size:13vw}}
-/* phones: the whole opening video, uncropped, floating in its own light */
-.glow{display:none}
-@media (max-width:599px){.hero{justify-content:flex-start;padding:68px var(--gut) 22px}
-.sky{position:relative;inset:auto;flex:none;width:100vw;aspect-ratio:1080/604;margin:auto calc(var(--gut)*-1);background:none}.sky video{transform:none}.sky::after{display:none}
-.hero>.glow{display:block;position:absolute;left:-50px;top:-50px;width:calc(100% + 100px);height:calc(100% + 50px);opacity:.55;filter:blur(28px) saturate(1.25);-webkit-mask-image:linear-gradient(#000 52%,#0000 98%);mask-image:linear-gradient(#000 52%,#0000 98%);pointer-events:none}
-.hero .eye{margin:16px 0 10px}.hero h1{font-size:min(16.8vw,12svh)}.level{margin-block:18px}.hfoot{gap:16px}
+@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.sky::after{background:linear-gradient(#0b0c0f33 30%,#0b0c0f8c 60%,#0b0c0f)}
 #still{right:12px;bottom:12px;width:46px;padding:0}#still span{display:none}}
 </style>
 <section class="hero" id="top">
-<canvas class="glow" id="glow" width="24" height="40" aria-hidden="true"></canvas>
 <div class="sky"><video id="hero" muted loop playsinline preload="auto" poster="intro.jpg" aria-label="Showreel playing without sound"></video></div>
 <div><p class="eye">FPV pilot · Drone cinematographer</p>
 <h1>Motion that<br>pulls you in.</h1></div>
@@ -280,7 +274,7 @@ let still=calm;
 const ratio=el=>{const [a,b]=el.style.getPropertyValue('--ar').split('/');return a/b};
 
 /* ---- previews: load when close, play only while on screen ---- */
-hero.dataset.src='intro.mp4';
+hero.poster=phone?'tall.jpg':'intro.jpg';hero.dataset.src=phone?'tall-loop.mp4':'intro.mp4';
 const load=v=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}};
 const sync=v=>{if(v._on&&!still&&!dlg.open&&!document.hidden){load(v);if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
 const all=()=>clips.forEach(sync);
@@ -307,8 +301,6 @@ const bank=()=>{roll+=(want-roll)*.055;const w=box.clientWidth,h=hero.clientHeig
 const wake=()=>{if(!run)run=requestAnimationFrame(bank)};wake();
 if(!calm){if(mouse)addEventListener('pointermove',e=>{if(scrollY<innerHeight){want=(e.clientX/innerWidth-.5)*3;wake()}},{passive:true});
   addEventListener('scroll',()=>{if(scrollY<innerHeight*1.1)wake()},{passive:true})}
-if(phone){const g=$('#glow'),x=g.getContext('2d'),im=new Image();im.onload=()=>{if(hero.paused)x.drawImage(im,0,0,g.width,g.height)};im.src='intro.jpg';
-  setInterval(()=>{if(hero._on&&!hero.paused&&hero.readyState>1){x.globalAlpha=.3;x.drawImage(hero,0,0,g.width,g.height)}},100)}
 const line=$('.level');hero.addEventListener('timeupdate',()=>line.style.setProperty('--at',(hero.currentTime/(hero.duration||1)).toFixed(4)));
 
 /* ---- cards tilt toward the pointer ---- */

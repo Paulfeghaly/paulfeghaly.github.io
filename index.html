@@ -81,7 +81,7 @@ video{display:block;width:100%}
 @media (min-width:600px) and (max-width:999px),(min-width:600px) and (max-aspect-ratio:1/1){
 .hero{min-height:0;padding-top:calc(56.25vw - 15vw)}.sky{inset:0 0 auto;height:56.25vw}
 .sky::after{background:linear-gradient(#0b0c0f00 45%,#0b0c0f)}.hero h1{font-size:13vw}}
-@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.sky::after{background:linear-gradient(#0b0c0f00 26%,#0b0c0f73 52%,#0b0c0fc7 76%,#0b0c0f)}
+@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.hero .eye{text-shadow:0 1px 12px #0b0c0fb3}.sky::after{background:linear-gradient(#0b0c0f00 26%,#0b0c0f73 52%,#0b0c0fc7 76%,#0b0c0f)}
 #still{right:12px;bottom:12px;width:46px;padding:0}#still span{display:none}}
 </style>
 <section class="hero" id="top">
@@ -174,6 +174,7 @@ video{display:block;width:100%}
 .fly.on .film{position:absolute;left:50%;top:50%;width:var(--w);will-change:transform,opacity}
 .fly.on .cap{border:0;padding:12px 0 0}.fly.on .cap .arr{display:none}
 .fly.on .last .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 26px;background:linear-gradient(#0b0c0f00,#0b0c0fd9)}.fly.on .last .tag{bottom:auto;top:50%;margin-top:-20px}
+@media (max-width:599px){.fly.on .cap{justify-content:center;text-align:center}.fly.on .cap,.fly.on .tag{opacity:var(--near,1)}.fly.on .tag{min-height:36px;padding:0 14px;font-size:12px}}
 @media(max-aspect-ratio:4/3){.fly.on .last .cap{position:static;padding:14px var(--gut) 0;background:none}}
 .fly.on .gate{display:block;position:absolute;left:50%;top:50%;width:var(--g);height:var(--g);border:2px solid #ffffff80;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .fly.on .gate.go{border-color:var(--lime)}
@@ -279,7 +280,7 @@ const load=v=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}}
 const sync=v=>{if(v._on&&!still&&!dlg.open&&!document.hidden){load(v);if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
 const all=()=>clips.forEach(sync);
 const drop=v=>{if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
-const reach=phone?[1.35,.35,2,1]:[1.9,.9,3,2],deep=phone?[-1500,-2300,-2900]:[-2700,-3800,-4500];
+const reach=phone?[1.35,.35,2,1]:[1.9,.9,3,2],deep=phone?[-950,-1900,-2700]:[-2700,-3800,-4500];
 const flat=[],contact=$('#contact'),nav=$('#nav');let due=0;
 const tend=()=>{due=0;const H=innerHeight,W=innerWidth;
   flat.forEach(v=>{const r=v.getBoundingClientRect(),tall=Math.min(r.bottom,H)-Math.max(r.top,0),wide=Math.min(r.right,W)-Math.max(r.left,0);
@@ -309,19 +310,20 @@ if(mouse&&!calm)cards.forEach(c=>{const s=$('.screen',c);if(c.closest('.fly')||c
   c.addEventListener('pointerleave',()=>{s.style.removeProperty('--ry');s.style.removeProperty('--rx')})});
 
 /* ---- fly through Lebanon: scrolling moves the camera forward through films and gates ---- */
-const P=1000,SPEED=2.1,spots=[[-.27,.02,1500],[.27,-.04,1980],[-.25,-.15,2650],[.28,.04,3120],[-.28,.01,3680],[.26,.13,4260],[-.26,-.02,4720],[.27,.04,5280],[-.27,0,5820],[0,0,6900]];
-const END=6900+520;let W=0,H=0,cam=0,going=0,eye=[50,50];
+/* phones: one film at a time, centred; the camera slows down at each one, then flies through it to the next */
+const P=1000,SPEED=phone?2.6:2.1,spots=phone?[...Array(10)].map((_,i)=>[0,i===9?0:-.025,1300+i*800]):[[-.27,.02,1500],[.27,-.04,1980],[-.25,-.15,2650],[.28,.04,3120],[-.28,.01,3680],[.26,.13,4260],[-.26,-.02,4720],[.27,.04,5280],[-.27,0,5820],[0,0,6900]];
+const END=spots[9][2]+520,track=phone?d=>{let a=0;for(const s of spots){const b=s[2];if(d<=b){const u=(d-a)/(b-a);return a+(b-a)*(u-.84*Math.sin(2*Math.PI*u)/(2*Math.PI))}a=b}return d}:d=>d;let W=0,H=0,cam=0,going=0,eye=[50,50];
 const title=$('.title',stage),skip=$('.skip',stage),pads=[];
 const things=$$('.film',stage).map((el,i)=>({el,v:$('video',el),x:spots[i][0],y:spots[i][1],z:spots[i][2],last:i===9,ar:ratio(el)}));
 const size=()=>{W=stage.clientWidth;H=stage.clientHeight||innerHeight;fly.style.height=Math.round(END/SPEED+H)+'px';stage.style.setProperty('--g',Math.round(Math.min(W*1.15,H*1.18))+'px');
-  things.forEach(t=>t.el.style.setProperty('--w',Math.round(t.last?Math.min(W,H*t.ar):t.ar>1?Math.min(H*.76,W*.74):t.ar>.7?Math.min(H*.45,W*.56):Math.min(H*.37,W*.5))+'px'))};
-const place=(el,x,y,z,far)=>{const o=clamp((z+far)/1300)*clamp((P*.64-z)/(P*.27))*(el===title?1:.22+.78*clamp(cam/520));el.style.opacity=o.toFixed(3);el.style.visibility=o>.01?'visible':'hidden';
+  things.forEach(t=>t.el.style.setProperty('--w',Math.round(t.last?Math.min(W,H*t.ar):phone?(t.ar>1?W*.92:Math.min(W*.78,H*.6*t.ar)):t.ar>1?Math.min(H*.76,W*.74):t.ar>.7?Math.min(H*.45,W*.56):Math.min(H*.37,W*.5))+'px'))};
+const place=(el,x,y,z,far)=>{const o=clamp((z+far)/(phone&&far<4000?430:1300))*clamp((phone&&el===title?330-z:P*.64-z)/(P*.27))*(el===title?1:.22+.78*clamp(cam/520));el.style.opacity=o.toFixed(3);el.style.visibility=o>.01?'visible':'hidden';
   if(o>.01)el.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;return o};
-const draw=first=>{const r=fly.getBoundingClientRect(),goal=clamp(-r.top/(fly.offsetHeight-H))*END;
+const draw=first=>{const r=fly.getBoundingClientRect(),goal=track(clamp(-r.top/(fly.offsetHeight-H))*END);
   if(first!==true&&(r.bottom<-40||r.top>H+40)){cam=goal;going=0;things.forEach(t=>{t.v._on=false;sync(t.v);if(r.top>H*2.5||r.bottom<-H*1.5)drop(t.v)});return}
   cam+=(goal-cam)*.16;if(Math.abs(goal-cam)<.4)cam=goal;
   place(title,0,0,cam*1.05-120,9999);
-  things.forEach(t=>{const z=t.last?Math.min(0,cam-t.z):cam-t.z,o=place(t.el,t.x*W,t.y*H,z,3900);t.el.style.pointerEvents=o>.55&&z>-1500?'auto':'none';const on=first!==true&&o>.02&&z>deep[0];if(on!==t.v._on){t.v._on=on;sync(t.v)}if(z>deep[1]&&z<700){if(!still)load(t.v)}else if(z<deep[2]||z>1100)drop(t.v)});
+  things.forEach(t=>{const z=t.last?Math.min(0,cam-t.z):cam-t.z,o=place(t.el,t.x*W,t.y*H,z,phone?810:3900);t.el.style.pointerEvents=o>.55&&z>(phone?-420:-1500)?'auto':'none';if(phone)t.el.style.setProperty('--near',(clamp((z+330)/220)*(t.last?1:clamp((230-z)/150))).toFixed(2));const on=first!==true&&o>.02&&z>deep[0];if(on!==t.v._on){t.v._on=on;sync(t.v)}if(z>deep[1]&&z<700){if(!still)load(t.v)}else if(z<deep[2]||z>1100)drop(t.v)});
   skip.classList.toggle('gone',cam>END-1500);
   pads.forEach(g=>place(g.el,g.x*W,g.y*H,cam-g.z,4300));
   stage.style.perspectiveOrigin=eye[0].toFixed(2)+'% '+eye[1].toFixed(2)+'%';
@@ -329,7 +331,7 @@ const draw=first=>{const r=fly.getBoundingClientRect(),goal=clamp(-r.top/(fly.of
 const go=()=>{if(!going)going=requestAnimationFrame(draw)};
 if(!calm){fly.classList.add('on');
   things.forEach((t,i)=>{t.el.style.zIndex=200-i*2;const g=document.createElement('i');g.className='gate'+(t.last?' go':'');g.style.zIndex=199-i*2;stage.append(g);pads.push({el:g,x:t.last?0:-t.x*.12,y:0,z:t.z-(t.last?520:260)});
-    t.el.addEventListener('focus',()=>{if(t.el.matches(':focus-visible'))scrollTo({top:fly.offsetTop+(t.z-(t.last?0:260))/END*(fly.offsetHeight-H)})})});
+    t.el.addEventListener('focus',()=>{if(t.el.matches(':focus-visible'))scrollTo({top:fly.offsetTop+(t.z-(t.last||phone?0:260))/END*(fly.offsetHeight-H)})})});
   size();draw(true);addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{size();go()});
   if(mouse)stage.addEventListener('pointermove',e=>{eye=[50+(e.clientX/W-.5)*9,50+(e.clientY/H-.5)*7];go()})}
 const flying=new Set(calm?[]:things.map(t=>t.v));

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paul Feghaly Films</title>
+<meta name="description" content="FPV pilot and drone cinematographer in Lebanon. Weddings, venues, concerts, vehicles and creative shoots.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="canonical" href="https://paulfeghaly.github.io/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Paul Feghaly Films"><meta property="og:title" content="Paul Feghaly Films">
+<meta property="og:description" content="FPV pilot and drone cinematographer in Lebanon. Weddings, venues, concerts, vehicles and creative shoots."><meta property="og:url" content="https://paulfeghaly.github.io/">
+<meta property="og:image" content="https://paulfeghaly.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sunset over the sea with the words Motion that pulls you in">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--ink:#f5f2ee;--mute:#adadb2;--line:#ffffff30;--lime:#dcff1a;--gut:max(clamp(16px,3.4vw,56px),(100vw - 1760px)/2);--gap:clamp(12px,2vw,30px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}.film,.pill,.serv a{-webkit-tap-highlight-color:#0000}html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "DM Sans",system-ui,Arial,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-weight:470;letter-spacing:-.06em;word-spacing:.07em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(44px,6.4vw,112px)}
+h3{font-size:clamp(40px,4.9vw,86px)}
+a{color:inherit}
+video{display:block;width:100%}
+.eye{color:var(--lime);font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:18px}
+.txt{max-width:34em;color:var(--mute);font-size:clamp(17px,1.25vw,20px);text-wrap:pretty}
+.wrap{padding-inline:var(--gut)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1.5px solid currentColor;border-radius:99px;background:#0b0c0f66;color:var(--ink);font:600 16px/1 "DM Sans",system-ui,Arial,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pill:hover,.film:hover .tag{background:var(--lime);border-color:var(--lime);color:#0b0c0f}
+:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* a film: moving preview in its own shape, never cropped */
+.film{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.screen{position:relative;display:block;aspect-ratio:var(--ar);background:#16181d;overflow:hidden;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.screen video{height:100%;object-fit:cover}
+.tag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);min-height:40px;padding:0 18px;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.cap{display:flex;justify-content:space-between;gap:16px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.cap b{display:block;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.cap small{display:block;margin-top:4px;color:var(--mute);font-size:15px;line-height:1.4}
+.arr{flex:none;width:17px;height:17px;margin-top:4px;color:var(--lime);transition:transform .25s}
+.film:hover .arr{transform:translate(4px,-4px)}
+</style></head><body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px var(--gut) 34px;background:linear-gradient(#0b0c0ff2,#0b0c0fb8 48%,#0b0c0f00);pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{display:inline-flex;align-items:center;gap:12px;justify-self:start;min-height:46px;font-size:18px;font-weight:650;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:42px;height:42px;border:2px solid currentColor;border-radius:50%;font-size:14px;font-style:normal;font-weight:700;letter-spacing:-.02em}
+.logo b{color:var(--lime);font-weight:650}
+.nav nav{display:flex;gap:clamp(14px,2.4vw,36px)}
+.nav nav a{display:flex;align-items:center;min-height:44px;font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.nav nav a:hover{color:var(--lime)}
+.nav .pill{justify-self:end}
+.nav.onlime{background:none;color:#0b0c0f}.nav.onlime .logo b,.nav.onlime nav a:hover{color:#0b0c0f}
+.nav.onlime .pill{visibility:hidden}
+@media(max-width:999px){.nav{grid-template-columns:auto 1fr auto}.nav nav{justify-self:center;gap:18px}}@media(max-width:760px){.nav nav a:first-child{display:none}}
+@media(max-width:599px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 16px;font-size:15px}.logo{font-size:17px;gap:10px}}
+</style>
+<header class="nav" id="nav"><a class="logo" href="#top"><i>PF</i><span>Paul Feghaly <b>Films</b></span></a>
+<nav aria-label="Main"><a href="#work">Selected work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+<a class="pill" href="#contact">Start a project</a></header>
+
+<style>
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--gut) clamp(26px,5svh,60px);overflow:hidden}
+.sky{position:absolute;inset:0;overflow:hidden;background:#16181d}
+.sky video{height:100%;object-fit:cover;transform:rotate(var(--roll,0deg)) scale(var(--zoom,1.03));will-change:transform}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0c0fd9,#0b0c0f80 38%,#0b0c0f00 68%),linear-gradient(#0b0c0f00 45%,#0b0c0fcc 88%,#0b0c0f)}
+.hero>*:not(.sky){position:relative}
+.hero h1{font-size:min(10vw,23svh,196px);line-height:.9;margin-left:-.06em}
+.level{height:1px;margin:clamp(18px,3.6svh,38px) calc(var(--gut)*-1);background:#ffffff70;transform:rotate(var(--roll,0deg))}
+.level i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--lime);transform:scaleX(var(--at,0));transform-origin:0 0}
+.hfoot{display:grid;gap:20px;justify-items:start}
+.hfoot p{max-width:25em;font-size:clamp(17px,1.35vw,21px);line-height:1.45;font-weight:500}
+#still{position:fixed;right:var(--gut);bottom:22px;z-index:40;min-height:44px;font-size:14px;background:#0b0c0fbf}
+#still:hover{background:var(--lime)}#still i{width:11px;height:12px;border:solid currentColor;border-width:0 3.5px}#still.off i{width:0;height:0;border-width:6.5px 0 6.5px 11px;border-color:transparent;border-left-color:currentColor}#still span{margin-left:9px}#still.mini{width:46px;padding:0}#still.mini span{display:none}#still.gone,.skip.gone{opacity:0!important;visibility:hidden}
+/* side panels and tablets: the whole opening video, uncropped, with the title across its lower edge */
+@media (min-width:600px) and (max-width:999px),(min-width:600px) and (max-aspect-ratio:1/1){
+.hero{min-height:0;padding-top:calc(56.25vw - 15vw)}.sky{inset:0 0 auto;height:56.25vw}
+.sky::after{background:linear-gradient(#0b0c0f00 45%,#0b0c0f)}.hero h1{font-size:13vw}}
+@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.sky::after{background:linear-gradient(#0b0c0f33 30%,#0b0c0f8c 60%,#0b0c0f)}
+#still{right:12px;bottom:12px;width:46px;padding:0}#still span{display:none}}
+</style>
+<section class="hero" id="top">
+<div class="sky"><video id="hero" muted loop playsinline preload="auto" poster="intro.jpg" aria-label="Showreel playing without sound"></video></div>
+<div><p class="eye">FPV pilot · Drone cinematographer</p>
+<h1>Motion that<br>pulls you in.</h1></div>
+<div class="level" aria-hidden="true"><i></i></div>
+<div class="hfoot"><p>Cinematic aerial stories and immersive one-take flights from Lebanon to anywhere the story goes.</p>
+<button class="pill" id="reel" type="button">Watch showreel with sound</button></div>
+</section>
+<button class="pill" id="still" type="button"><i aria-hidden="true"></i><span>Pause videos</span></button>
+
+<main>
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);gap:28px clamp(24px,6vw,110px);align-items:end;padding-block:clamp(84px,15svh,170px) clamp(8px,2svh,24px)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none}
+.jump .pill{min-height:44px;padding:0 17px;font-size:15px;border-color:#ffffff59}.jump .pill:hover{border-color:var(--lime)}
+@media(max-width:999px){.head{grid-template-columns:minmax(0,1fr)}}
+
+.ch{--pad:clamp(52px,10svh,130px);padding-block:var(--pad);scroll-margin-top:calc(80px - var(--pad))}
+/* widths follow the window height too, so a whole film always fits on the screen */
+.ch{--tall:min(49svh,31vw);--mid:min(66svh,31vw)}
+.split{display:grid;gap:44px var(--gap);align-items:start}
+.say{align-self:center}.say .txt{margin-top:24px}
+.wed{grid-template-columns:minmax(0,1fr) var(--tall) var(--tall)}.wed .film:last-child{margin-top:11svh}
+.ven{grid-template-columns:var(--tall) var(--tall) minmax(0,1fr);margin-top:clamp(48px,9svh,100px)}.ven .film:nth-of-type(2){align-self:end}.ven .txt{align-self:center;padding-left:clamp(0px,3vw,56px);max-width:22em;color:var(--ink);font-size:clamp(20px,2vw,34px);line-height:1.32;letter-spacing:-.025em}
+.eve{grid-template-columns:minmax(0,1fr) var(--tall)}.eve h3{font-size:clamp(64px,12.6vw,232px);line-height:.88;margin-left:-.05em}
+.act{grid-template-columns:var(--tall) minmax(0,1fr)}.act .film{order:-1}.act .say{padding-left:clamp(0px,5vw,96px)}.act h3{font-size:clamp(40px,6.6vw,118px)}
+.trio{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(48px,9svh,100px)}.trio .film:nth-child(2){margin-top:9svh}
+.duo{grid-template-columns:minmax(0,1fr) var(--mid) var(--mid)}.duo .film:last-child{margin-top:11svh}
+.wide{width:min(100%,calc((100svh - 40px)*16/9));margin:clamp(36px,6svh,70px) auto 0}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.wide .screen{animation:pull linear both;animation-timeline:view();animation-range:entry 0% cover 48%}@keyframes pull{from{transform:scale(.7)}to{transform:none}}}}
+@media (min-width:600px) and (max-width:999px){
+.ch{--tall:calc((100vw - 2*var(--gut) - var(--gap))/2);--mid:var(--tall)}
+.wed,.ven{grid-template-columns:repeat(2,minmax(0,1fr))}.wed .say,.ven .txt{grid-column:1/-1;padding:0}.ven .txt{order:-1}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .say{grid-column:1/-1}.trio .film:nth-child(2){margin-top:0}
+.act h3{font-size:clamp(34px,5.6vw,54px)}.eve h3{font-size:15vw}.tag{font-size:13px;padding:0 13px}.trio .tag{display:none}.trio .cap small{display:none}}
+@media (max-width:599px){
+.split{grid-template-columns:minmax(0,1fr);gap:28px}.act .film{order:0}.act .say{padding:0}.ven .txt{order:-1;padding:0}
+/* phones: swipe sideways through each set */
+.rail{display:flex;align-items:flex-start;gap:12px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}.rail .film{flex:0 0 78vw;margin:0!important;scroll-snap-align:start}
+.wide{width:auto;margin-inline:calc(var(--gut)*-1)}.wide .cap{margin-inline:var(--gut)}}
+@media (min-width:600px){.rail{display:contents}.trio.rail{display:grid}}
+</style>
+<header class="wrap head" id="work">
+<div><p class="eye">01 / Selected work</p><h2>Built to be felt,<br>not just watched.</h2></div>
+<div><p class="txt">FPV, aerial and cinematic work. Choose a film to enter the scene.</p>
+<ul class="jump"><li><a class="pill" href="#weddings">Weddings</a></li><li><a class="pill" href="#venues">Venues</a></li><li><a class="pill" href="#events">Events</a></li><li><a class="pill" href="#action">Action</a></li><li><a class="pill" href="#creative">Creative</a></li><li><a class="pill" href="#lebanon">Lebanon</a></li></ul></div>
+</header>
+
+<section class="wrap ch" id="weddings"><div class="split wed">
+<div class="say"><p class="eye">Weddings</p><h3>Your wedding,<br>like a movie.</h3><p class="txt">The couple, the ceremony and the setting, filmed from angles a camera on the ground can't reach.</p></div>
+<div class="rail"><button class="film " type="button" data-film="couple" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="couple.jpg" data-src="couple-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Golden hour</b><small>The couple at sunset, then a slow pull back</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="film " type="button" data-film="wedding" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="wedding.jpg" data-src="wedding-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>The full day</b><small>Tables, ceremony and first dance</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div>
+</div></section>
+
+<section class="wrap ch" id="venues">
+<p class="eye">Venues and property</p><h3>In through the front door.</h3>
+<button class="film wide" type="button" data-film="cabin" style="--ar:16/9"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="cabin.jpg" data-src="cabin-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Cabin fly-through</b><small>Around the roof, inside past the pilot, and back out over the terrace</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<div class="split ven"><div class="rail"><button class="film " type="button" data-film="terrace" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="terrace.jpg" data-src="terrace-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>A Sunday above Lebanon</b><small>In at sunset, around her coffee table, out over the valley</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="film " type="button" data-film="house" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="house.jpg" data-src="house-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Stone house in the hills</b><small>The building, its terraces and the view behind it</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div>
+<p class="txt">For hotels, guesthouses, restaurants and homes. One continuous flight shows the road in, the rooms and the view, the way a guest would discover them.</p></div>
+</section>
+
+<section class="wrap ch" id="events"><div class="split eve">
+<div class="say"><p class="eye">Concerts and events</p><h3>After dark.</h3><p class="txt">In through the light tunnel, over the crowd and past the stage.</p></div>
+<button class="film " type="button" data-film="event" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="event.jpg" data-src="event-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Night concert</b><small>From the entrance to high above the crowd</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+</div></section>
+
+<section class="wrap ch" id="action"><div class="split act">
+<div class="say"><p class="eye">Vehicles and sport</p><h3>Close enough to<br>taste the dust.</h3><p class="txt">FPV keeps up with 4x4s, bikes and riders, then swings around them in the same shot.</p></div>
+<button class="film " type="button" data-film="bike" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="bike.jpg" data-src="bike-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Bike chase</b><small>Down to the back wheel, into the sun and out again</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+</div>
+<div class="trio rail"><button class="film " type="button" data-film="orbit" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="orbit.jpg" data-src="orbit-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>4x4 orbit</b><small>Out of the pines and around the truck</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="film " type="button" data-film="trail" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="trail.jpg" data-src="trail-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Forest trail</b><small>From above the trees down to the wheels</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="film " type="button" data-film="climb" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="climb.jpg" data-src="climb-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Hill climb</b><small>A full loop around a Jeep on loose red ground</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div>
+</section>
+
+<section class="wrap ch" id="creative"><div class="split duo">
+<div class="say"><p class="eye">Creative shoots</p><h3>Scenes that stop the scroll.</h3><p class="txt">Short films for social media, built around one person and one place.</p></div>
+<div class="rail"><button class="film " type="button" data-film="model" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="model.jpg" data-src="model-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Model by the pool</b><small>Moving with her along the water</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button><button class="film " type="button" data-film="street" style="--ar:4/5"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="street.jpg" data-src="street-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Middle of the street</b><small>From close above me to high over the red earth</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button></div>
+</div></section>
+
+<style>
+.fly{position:relative}
+.stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:40px var(--gap);align-items:end;padding:clamp(64px,12svh,150px) var(--gut)}
+.stage .title{grid-column:1/-1}.stage .title .txt{margin-top:22px}
+.gate,.skip{display:none}
+.fly.on .stage{position:sticky;top:0;display:block;height:100vh;padding:0;overflow:hidden;perspective:1000px;background:radial-gradient(closest-side,#1b2028,#0b0c0f)}
+.fly.on .title{position:absolute;left:50%;top:50%;width:max-content;max-width:92vw;text-align:center;z-index:300;pointer-events:none}
+.fly.on .title h2{font-size:clamp(56px,11vw,190px)}.fly.on .title .txt{margin-inline:auto;color:var(--ink)}
+.fly.on .film{position:absolute;left:50%;top:50%;width:var(--w);will-change:transform,opacity}
+.fly.on .cap{border:0;padding:12px 0 0}.fly.on .cap .arr{display:none}
+.fly.on .last .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 24px 26px;background:linear-gradient(#0b0c0f00,#0b0c0fd9)}.fly.on .last .tag{bottom:auto;top:50%;margin-top:-20px}
+@media(max-aspect-ratio:4/3){.fly.on .last .cap{position:static;padding:14px var(--gut) 0;background:none}}
+.fly.on .gate{display:block;position:absolute;left:50%;top:50%;width:var(--g);height:var(--g);border:2px solid #ffffff80;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.fly.on .gate.go{border-color:var(--lime)}
+.fly.on .skip{display:inline-flex;position:absolute;left:var(--gut);bottom:22px;bottom:calc(22px + 100vh - 100dvh);z-index:400;min-height:44px;font-size:14px;background:#0b0c0fbf}.fly.on .skip:hover{background:var(--lime)}
+</style>
+<section class="fly" id="lebanon"><div class="stage" id="stage">
+<div class="title"><p class="eye">Landscape and tourism</p><h2>Fly through<br>Lebanon.</h2><p class="txt">Keep scrolling. You're in the pilot's seat.</p></div>
+<button class="film " type="button" data-film="waves" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="waves.jpg" data-src="waves-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Sunset swell</b><small>Low over breaking waves</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="beirut" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="beirut.jpg" data-src="beirut-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Beirut at sunset</b><small>The skyline as the sun drops</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="cliff" style="--ar:640/356"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="cliff.jpg" data-src="cliff-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Sea cliff</b><small>Down the rock face and out to the sun</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="clouds" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="clouds.jpg" data-src="clouds-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Above the clouds</b><small>A sea of cloud, mountain ponds and a turtle</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="moments" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="moments.jpg" data-src="moments-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Lebanon in motion</b><small>Mountains, a horse rider, the beach and sunsets</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="hills" style="--ar:1080/604"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="hills.jpg" data-src="hills-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Hills above the sea</b><small>Rocky ridges with the coast behind</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="coast" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="coast.jpg" data-src="coast-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Coast from above</b><small>A slow, straight-down rise over the rocks</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="plane" style="--ar:716/950"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="plane.jpg" data-src="plane-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Plane at sunset</b><small>Through the trees to the sea</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film " type="button" data-film="sheep" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="sheep.jpg" data-src="sheep-loop.mp4"></video><span class="pill tag">Watch film</span></span><span class="cap"><span><b>Flock on the hillside</b><small>Sheep and goats in the last light</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<button class="film last" type="button" data-film="flight" style="--ar:16/9"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="flight.jpg" data-src="flight-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Coastal flight</b><small>Past a seaside garden, around a stone building and down to the waves</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+<a class="pill skip" href="#services">Skip the flight</a>
+</div></section>
+
+<style>
+.serv{list-style:none;margin-top:clamp(36px,7svh,80px);border-top:1px solid var(--line)}
+.serv a,.serv div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 24px;gap:8px 28px;align-items:center;padding:clamp(18px,2.7svh,30px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.serv b{font-size:clamp(28px,3.7vw,62px);font-weight:470;letter-spacing:-.05em;word-spacing:.06em;line-height:1.02}
+.serv span{color:var(--mute)}
+.serv a:hover{padding-left:22px;color:var(--lime)}.serv a:hover .arr{transform:translate(4px,-4px)}
+#peek{position:fixed;left:0;top:0;z-index:45;width:clamp(110px,12.2vw,205px);pointer-events:none;opacity:0;transition:opacity .2s;background:#16181d}#peek.on{opacity:1}
+@media(max-width:700px){.serv a,.serv div{grid-template-columns:minmax(0,1fr) 24px}.serv span{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="wrap ch" id="services"><p class="eye">02 / Services</p><h2>Tell me the place.<br>I'll find the flight.</h2>
+<ul class="serv">
+<li><a href="#weddings" data-peek="wedding"><b>Weddings</b><span>Aerial and FPV shots of the couple, the ceremony and the venue.</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+<li><a href="#venues" data-peek="house"><b>Real estate and venues</b><span>One moving shot from the landscape to the inside of your place.</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+<li><a href="#events" data-peek="event"><b>Concerts and events</b><span>The crowd, the stage and the atmosphere, day or night.</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+<li><a href="#action" data-peek="climb"><b>Vehicles and sport</b><span>FPV chase shots of cars, 4x4s, riders and athletes.</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+<li><a href="#creative" data-peek="model"><b>Creative shoots</b><span>Landscape, tourism and short films for social media.</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+<li><div><b>Edit and color</b><span>Finished videos, horizontal for web or vertical for social media.</span></div></li>
+</ul></section>
+<video id="peek" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+
+<style>
+.me{grid-template-columns:var(--tall) minmax(0,1fr)}.me .film{order:-1}.me .say{padding-left:clamp(0px,5vw,96px)}.me .txt+.txt{margin-top:14px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:clamp(28px,5svh,56px);padding-top:22px;border-top:1px solid var(--line)}
+.kit dt{font-weight:600}.kit dd{margin-top:4px;color:var(--mute);font-size:16px}
+@media(max-width:999px){.kit{grid-template-columns:minmax(0,1fr);gap:14px}.me h2{font-size:clamp(36px,5.3vw,56px)}}
+@media(max-width:599px){.me{grid-template-columns:minmax(0,1fr)}.me .film{order:0}.me .say{padding:0}.me h2{font-size:clamp(38px,11vw,60px)}}
+</style>
+<section class="wrap ch" id="about"><div class="split me">
+<div class="say"><p class="eye">03 / About</p><h2>Engineer by mind.<br>FPV pilot by passion.</h2>
+<p class="txt">I'm Paul Feghaly, an FPV pilot and drone cinematographer based in Lebanon. I'm also an engineer who works in hardware testing, and I bring the same care to planning a flight.</p>
+<p class="txt">I fly, edit and color grade the work myself.</p>
+<dl class="kit"><div><dt>Aerial camera</dt><dd>DJI Mavic 4 Pro</dd></div><div><dt>FPV</dt><dd>DJI Avata 2 and Beta 20 Pro, with DJI O4 Pro</dd></div><div><dt>Edit and color</dt><dd>DaVinci Resolve Studio</dd></div></dl></div>
+<button class="film " type="button" data-film="pilot" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="pilot.jpg" data-src="pilot-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Behind the goggles</b><small>What the drone sees, and me flying it</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+</div></section>
+</main>
+
+<style>
+.go{}
+#contact{background:var(--lime);color:#0b0c0f;padding-block:clamp(96px,17svh,190px) 26px}
+#contact .eye{color:#0b0c0f}#contact h2{font-size:clamp(56px,11.4vw,210px);line-height:.9;margin-left:-.05em}
+.ask{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between;margin-top:clamp(30px,6svh,64px)}
+.ask p{max-width:24em;font-size:clamp(18px,1.5vw,23px);font-weight:500;line-height:1.4}
+#contact .big{min-height:64px;padding:0 32px;font-size:clamp(17px,1.4vw,21px);background:#0b0c0f;border-color:#0b0c0f;color:var(--lime)}#contact .big:hover{background:#fff;border-color:#fff;color:#0b0c0f}
+#contact :focus-visible{outline-color:#0b0c0f}
+.foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:clamp(64px,13svh,150px);padding-top:18px;border-top:1.5px solid #0b0c0f;font-weight:500}
+.foot a{display:inline-flex;align-items:center;min-height:44px}.foot span{display:inline-flex;align-items:center;min-height:44px}
+</style>
+<footer id="contact"><div class="wrap">
+<p class="eye">04 / Start a project</p><h2>Where do we<br>fly next?</h2>
+<div class="ask"><p>Send me the place, the date and how you'll use the video.</p>
+<a class="pill big" href="https://www.instagram.com/paul_feghaly/">Message @paul_feghaly on Instagram</a></div>
+<div class="foot"><span>Paul Feghaly Films, Lebanon</span><a href="#top">Back to the top</a></div>
+</div></footer>
+
+<style>
+dialog:not([open]){display:none}video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+#player{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050608;color:var(--ink);overflow:hidden}
+#player[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#player::backdrop{background:#050608}
+.bar,.turn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut)}
+.bar p{line-height:1.3}.bar b{font-size:20px;font-weight:600;letter-spacing:-.025em}.bar span{display:block;color:var(--mute);font-size:15px}
+.view{display:grid;place-items:center;margin-inline:clamp(0px,2vw,24px);container-type:size}
+#pv{width:min(100%,calc((100dvh - 200px)*var(--a)));width:min(100cqw,calc(100cqh*var(--a)));aspect-ratio:var(--a);background:#000;transform-origin:0 0}
+.bar .nth{color:var(--lime);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.turn{justify-content:center}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){#player[open]{display:block}.view{position:absolute;inset:0;margin:0}#pv{width:min(100vw,calc(100dvh*var(--a)))}
+.bar{position:absolute;inset:0 0 auto;z-index:2;align-items:flex-start;padding:22px var(--gut) 70px;background:linear-gradient(#050608d9,#0506088c 45%,#05060800);pointer-events:none}.bar span:not(.nth){color:var(--ink)}.bar,.turn{transition:opacity .4s}#player.idle .bar,#player.idle .turn{opacity:0}#player.idle{cursor:none}.bar b{font-size:clamp(24px,2.3vw,38px);font-weight:500;letter-spacing:-.045em;word-spacing:.05em;line-height:1.05}.bar p{max-width:min(24vw,340px)}.bar span{margin-top:6px}
+.turn{position:absolute;inset:auto 0 50%;z-index:2;justify-content:space-between;transform:translateY(50%);pointer-events:none}.bar .pill,.turn .pill{pointer-events:auto;background:#050608b3}.bar .pill:hover,.turn .pill:hover{background:var(--lime)}}
+</style>
+<dialog id="player" aria-labelledby="pt"><div class="bar"><p><span class="nth" id="nth"></span><b id="pt"></b><span id="ps"></span></p><button class="pill" id="shut" type="button">Close</button></div>
+<div class="view" id="view"><video id="pv" controls playsinline></video></div>
+<div class="turn"><button class="pill" id="prev" type="button">Previous</button><button class="pill" id="next" type="button">Next film</button></div></dialog>
+
+<script>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,phone=matchMedia('(max-width:599px)').matches;
+const dlg=$('#player'),pv=$('#pv'),hero=$('#hero'),box=$('.hero'),fly=$('#lebanon'),stage=$('#stage'),cards=$$('.film'),clips=[hero,...$$('.film video')];
+let still=calm;
+const ratio=el=>{const [a,b]=el.style.getPropertyValue('--ar').split('/');return a/b};
+
+/* ---- previews: load when close, play only while on screen ---- */
+hero.poster=phone?'tall.jpg':'intro.jpg';hero.dataset.src=phone?'tall-loop.mp4':'intro.mp4';
+const load=v=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}};
+const sync=v=>{if(v._on&&!still&&!dlg.open&&!document.hidden){load(v);if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
+const all=()=>clips.forEach(sync);
+const drop=v=>{if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
+const reach=phone?[1.35,.35,2,1]:[1.9,.9,3,2],deep=phone?[-1500,-2300,-2900]:[-2700,-3800,-4500];
+const flat=[],contact=$('#contact'),nav=$('#nav');let due=0;
+const tend=()=>{due=0;const H=innerHeight,W=innerWidth;
+  flat.forEach(v=>{const r=v.getBoundingClientRect(),tall=Math.min(r.bottom,H)-Math.max(r.top,0),wide=Math.min(r.right,W)-Math.max(r.left,0);
+    v._on=tall>Math.min(r.height,H)*.28&&wide>r.width*.4;
+    if(r.top<H*reach[0]&&r.bottom>-H*reach[1]&&r.left<W*1.7){if(!still)load(v)}else if(v!==hero&&(r.top>H*reach[2]||r.bottom<-H*reach[3]))drop(v);
+    sync(v)});
+  const c=contact.getBoundingClientRect().top;nav.classList.toggle('onlime',c<46);btn.classList.toggle('gone',c<H-20);btn.classList.toggle('mini',scrollY>H*.45)};
+const soon=()=>{if(!due)due=requestAnimationFrame(tend)};
+document.addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);addEventListener('load',soon);
+document.addEventListener('visibilitychange',all);addEventListener('pageshow',soon);
+const btn=$('#still'),say=()=>{const t=still?'Play videos':'Pause videos';$('span',btn).textContent=t;btn.setAttribute('aria-label',t);btn.title=t;btn.classList.toggle('off',still)};say();
+btn.addEventListener('click',()=>{still=!still;say();all()});
+
+/* ---- hero: the picture banks like a drone, the line stays level with it and shows how far the reel has played ---- */
+let roll=calm?0:-3.6,want=0,run=0;
+const bank=()=>{roll+=(want-roll)*.055;const w=box.clientWidth,h=hero.clientHeight||1,push=calm?0:clamp(scrollY/innerHeight)*.16;
+  box.style.setProperty('--roll',roll.toFixed(3)+'deg');box.style.setProperty('--zoom',(1.012+Math.abs(roll)*Math.PI/180*Math.max(w/h,h/w)+push).toFixed(4));
+  run=Math.abs(want-roll)>.004?requestAnimationFrame(bank):0};
+const wake=()=>{if(!run)run=requestAnimationFrame(bank)};wake();
+if(!calm){if(mouse)addEventListener('pointermove',e=>{if(scrollY<innerHeight){want=(e.clientX/innerWidth-.5)*3;wake()}},{passive:true});
+  addEventListener('scroll',()=>{if(scrollY<innerHeight*1.1)wake()},{passive:true})}
+const line=$('.level');hero.addEventListener('timeupdate',()=>line.style.setProperty('--at',(hero.currentTime/(hero.duration||1)).toFixed(4)));
+
+/* ---- cards tilt toward the pointer ---- */
+if(mouse&&!calm)cards.forEach(c=>{const s=$('.screen',c);if(c.closest('.fly')||c.classList.contains('wide'))return;
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();s.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');s.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*5+'deg')});
+  c.addEventListener('pointerleave',()=>{s.style.removeProperty('--ry');s.style.removeProperty('--rx')})});
+
+/* ---- fly through Lebanon: scrolling moves the camera forward through films and gates ---- */
+const P=1000,SPEED=2.1,spots=[[-.27,.02,1500],[.27,-.04,1980],[-.25,-.15,2650],[.28,.04,3120],[-.28,.01,3680],[.26,.13,4260],[-.26,-.02,4720],[.27,.04,5280],[-.27,0,5820],[0,0,6900]];
+const END=6900+520;let W=0,H=0,cam=0,going=0,eye=[50,50];
+const title=$('.title',stage),skip=$('.skip',stage),pads=[];
+const things=$$('.film',stage).map((el,i)=>({el,v:$('video',el),x:spots[i][0],y:spots[i][1],z:spots[i][2],last:i===9,ar:ratio(el)}));
+const size=()=>{W=stage.clientWidth;H=stage.clientHeight||innerHeight;fly.style.height=Math.round(END/SPEED+H)+'px';stage.style.setProperty('--g',Math.round(Math.min(W*1.15,H*1.18))+'px');
+  things.forEach(t=>t.el.style.setProperty('--w',Math.round(t.last?Math.min(W,H*t.ar):t.ar>1?Math.min(H*.76,W*.74):t.ar>.7?Math.min(H*.45,W*.56):Math.min(H*.37,W*.5))+'px'))};
+const place=(el,x,y,z,far)=>{const o=clamp((z+far)/1300)*clamp((P*.64-z)/(P*.27))*(el===title?1:.22+.78*clamp(cam/520));el.style.opacity=o.toFixed(3);el.style.visibility=o>.01?'visible':'hidden';
+  if(o>.01)el.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px)`;return o};
+const draw=first=>{const r=fly.getBoundingClientRect(),goal=clamp(-r.top/(fly.offsetHeight-H))*END;
+  if(first!==true&&(r.bottom<-40||r.top>H+40)){cam=goal;going=0;things.forEach(t=>{t.v._on=false;sync(t.v);if(r.top>H*2.5||r.bottom<-H*1.5)drop(t.v)});return}
+  cam+=(goal-cam)*.16;if(Math.abs(goal-cam)<.4)cam=goal;
+  place(title,0,0,cam*1.05-120,9999);
+  things.forEach(t=>{const z=t.last?Math.min(0,cam-t.z):cam-t.z,o=place(t.el,t.x*W,t.y*H,z,3900);t.el.style.pointerEvents=o>.55&&z>-1500?'auto':'none';const on=first!==true&&o>.02&&z>deep[0];if(on!==t.v._on){t.v._on=on;sync(t.v)}if(z>deep[1]&&z<700){if(!still)load(t.v)}else if(z<deep[2]||z>1100)drop(t.v)});
+  skip.classList.toggle('gone',cam>END-1500);
+  pads.forEach(g=>place(g.el,g.x*W,g.y*H,cam-g.z,4300));
+  stage.style.perspectiveOrigin=eye[0].toFixed(2)+'% '+eye[1].toFixed(2)+'%';
+  going=(r.bottom>0&&r.top<H&&Math.abs(goal-cam)>.4)?requestAnimationFrame(draw):0};
+const go=()=>{if(!going)going=requestAnimationFrame(draw)};
+if(!calm){fly.classList.add('on');
+  things.forEach((t,i)=>{t.el.style.zIndex=200-i*2;const g=document.createElement('i');g.className='gate'+(t.last?' go':'');g.style.zIndex=199-i*2;stage.append(g);pads.push({el:g,x:t.last?0:-t.x*.12,y:0,z:t.z-(t.last?520:260)});
+    t.el.addEventListener('focus',()=>{if(t.el.matches(':focus-visible'))scrollTo({top:fly.offsetTop+(t.z-(t.last?0:260))/END*(fly.offsetHeight-H)})})});
+  size();draw(true);addEventListener('scroll',go,{passive:true});addEventListener('resize',()=>{size();go()});
+  if(mouse)stage.addEventListener('pointermove',e=>{eye=[50+(e.clientX/W-.5)*9,50+(e.clientY/H-.5)*7];go()})}
+const flying=new Set(calm?[]:things.map(t=>t.v));
+clips.forEach(v=>{if(!flying.has(v))flat.push(v)});tend();
+
+/* ---- player: the film opens out of its card, with sound ---- */
+const list=[{el:$('#reel'),n:'intro',t:'Showreel',s:'Sunsets, sea, clouds and people',a:1080/604},...cards.map(c=>({el:c,n:c.dataset.film,t:$('b',c).textContent,s:$('small',c).textContent,a:ratio(c)}))];
+let cur=0,from0=null;
+const show=i=>{cur=(i+list.length)%list.length;const f=list[cur];$('#pt').textContent=f.t;$('#ps').textContent=f.s;$('#nth').textContent=(cur+1)+' / '+list.length;
+  dlg.style.setProperty('--a',f.a.toFixed(4));pv.poster=f.n+'.jpg';pv.src=f.n+'.mp4';pv.muted=false;pv.play().catch(()=>{})};
+const open=(i,from)=>{if(!dlg.showModal){location.href=list[i].n+'.mp4';return}from0=list[i].el;const a=from&&from.getBoundingClientRect();dlg.showModal();show(i);all();
+  if(a&&!calm&&a.width){const b=pv.getBoundingClientRect();pv.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})}};
+list.forEach((f,i)=>f.el.addEventListener('click',()=>open(i,i?$('.screen',f.el):hero)));
+let nap=0;const stir=()=>{dlg.classList.remove('idle');clearTimeout(nap);nap=setTimeout(()=>{if(dlg.open&&!pv.paused&&!dlg.querySelector('.pill:focus-visible'))dlg.classList.add('idle')},2600)};
+['pointermove','pointerdown','keydown','focusin'].forEach(k=>dlg.addEventListener(k,stir));pv.addEventListener('pause',stir);pv.addEventListener('playing',stir);
+$('#shut').addEventListener('click',()=>dlg.close());$('#prev').addEventListener('click',()=>show(cur-1));$('#next').addEventListener('click',()=>show(cur+1));
+$('#view').addEventListener('click',e=>{if(e.target.id==='view')dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.target===pv)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+dlg.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load();all();from0?.focus({preventScroll:true})});
+
+/* ---- services: the film follows the pointer ---- */
+const peek=$('#peek');if(mouse&&!calm)$$('[data-peek]').forEach(a=>{
+  a.addEventListener('pointerenter',()=>{if(still)return;const n=a.dataset.peek;if(peek.dataset.n!==n){peek.dataset.n=n;peek.poster=n+'.jpg';peek.src=n+'-loop.mp4'}peek.classList.add('on');peek.play().catch(()=>{})});
+  a.addEventListener('pointermove',e=>{const h=peek.offsetHeight,x=$('span',a).getBoundingClientRect().left-peek.offsetWidth-20;peek.style.transform=`translate(${x}px,${clamp(e.clientY-h/2,80,innerHeight-h-12)}px)`});
+  a.addEventListener('pointerleave',()=>{peek.classList.remove('on');peek.pause()})});
+
+}</script>
+</body></html>

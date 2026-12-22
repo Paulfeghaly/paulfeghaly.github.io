@@ -81,7 +81,7 @@ video{display:block;width:100%}
 @media (min-width:600px) and (max-width:999px),(min-width:600px) and (max-aspect-ratio:1/1){
 .hero{min-height:0;padding-top:calc(56.25vw - 15vw)}.sky{inset:0 0 auto;height:56.25vw}
 .sky::after{background:linear-gradient(#0b0c0f00 45%,#0b0c0f)}.hero h1{font-size:13vw}}
-@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.sky::after{background:linear-gradient(#0b0c0f33 30%,#0b0c0f8c 60%,#0b0c0f)}
+@media (max-width:599px){.hero h1{font-size:min(17.4vw,12svh)}.sky::after{background:linear-gradient(#0b0c0f00 26%,#0b0c0f73 52%,#0b0c0fc7 76%,#0b0c0f)}
 #still{right:12px;bottom:12px;width:46px;padding:0}#still span{display:none}}
 </style>
 <section class="hero" id="top">
@@ -274,7 +274,7 @@ let still=calm;
 const ratio=el=>{const [a,b]=el.style.getPropertyValue('--ar').split('/');return a/b};
 
 /* ---- previews: load when close, play only while on screen ---- */
-hero.poster=phone?'tall.jpg':'intro.jpg';hero.dataset.src=phone?'tall-loop.mp4':'intro.mp4';
+hero.poster=phone?'cover-tall.jpg':'intro.jpg';hero.dataset.src=phone?'cover-tall.mp4':'intro.mp4';
 const load=v=>{if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}};
 const sync=v=>{if(v._on&&!still&&!dlg.open&&!document.hidden){load(v);if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
 const all=()=>clips.forEach(sync);
@@ -336,7 +336,7 @@ const flying=new Set(calm?[]:things.map(t=>t.v));
 clips.forEach(v=>{if(!flying.has(v))flat.push(v)});tend();
 
 /* ---- player: the film opens out of its card, with sound ---- */
-const list=[{el:$('#reel'),n:'intro',t:'Showreel',s:'Sunsets, sea, clouds and people',a:1080/604},...cards.map(c=>({el:c,n:c.dataset.film,t:$('b',c).textContent,s:$('small',c).textContent,a:ratio(c)}))];
+const list=[{el:$('#reel'),n:phone?'cover-tall':'intro',t:'Showreel',s:phone?'Sunsets, sea, clouds and Beirut':'Sunsets, sea, clouds and people',a:phone?9/16:1080/604},...cards.map(c=>({el:c,n:c.dataset.film,t:$('b',c).textContent,s:$('small',c).textContent,a:ratio(c)}))];
 let cur=0,from0=null;
 const show=i=>{cur=(i+list.length)%list.length;const f=list[cur];$('#pt').textContent=f.t;$('#ps').textContent=f.s;$('#nth').textContent=(cur+1)+' / '+list.length;
   dlg.style.setProperty('--a',f.a.toFixed(4));pv.poster=f.n+'.jpg';pv.src=f.n+'.mp4';pv.muted=false;pv.play().catch(()=>{})};

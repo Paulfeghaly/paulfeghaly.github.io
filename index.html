@@ -336,11 +336,11 @@ clips.forEach(v=>{if(!flying.has(v))flat.push(v)});tend();
 /* ---- player: the film opens out of its card, with sound ---- */
 const list=[{el:$('#reel'),n:phone?'cover-tall':'intro',t:'Showreel',s:phone?'Sunsets, sea, clouds and Beirut':'Sunsets, sea, clouds and people',a:phone?9/16:1080/604},...cards.map(c=>({el:c,n:c.dataset.film,t:$('b',c).textContent,s:$('small',c).textContent,a:ratio(c)}))];
 let cur=0,from0=null;
-/* full quality, unless the connection is measured to be slow; if a film gets stuck it changes to the lighter file and goes on from the same moment */
+/* full quality, unless the connection turns out to be slow; if a film gets stuck it changes to the lighter file and goes on from the same moment */
 const HD=new Set('pilot flight cabin event couple terrace waves clouds beirut moments bike trail orbit climb model house street wedding coast'.split(' '));
 let quick=null,best=0,hd=false,hold=0,stalls=0;const file=()=>list[cur].n+(hd?'-hd':'')+'.mp4',net=navigator.connection,poor=()=>quick===false||stalls&&!quick||!!net&&(net.saveData||/[23]g/.test(net.effectiveType||'')||net.downlink<1.5);
-const gauge=(left,wait)=>setTimeout(()=>{if(quick!==null||!stalls&&poor())return;const t=performance.now();
-  fetch('intro.mp4',{headers:{Range:'bytes=0-1199999'},cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{best=Math.max(best,b.byteLength*8/1e6/((performance.now()-t)/1e3));if(best>8)quick=true;else if(left)gauge(left-1,6000);else quick=false}).catch(()=>{})},wait);gauge(2,2500);
+const gauge=(left,wait)=>setTimeout(()=>{if(quick!==null||!stalls&&poor())return;if(dlg.open)return gauge(left,3000);const t=performance.now();
+  fetch('intro.mp4',{headers:{Range:'bytes=0-1199999'},cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{best=Math.max(best,b.byteLength*8/1e6/((performance.now()-t)/1e3));if(best>8)quick=true;else if(left)gauge(left-1,6000);else if(stalls||best<2.5)quick=false}).catch(()=>{})},wait);gauge(2,2500);
 pv.addEventListener('waiting',()=>{clearTimeout(hold);if(hd)hold=setTimeout(()=>{if(!dlg.open||!hd||pv.readyState>2)return;const t=pv.currentTime;hd=false;quick=++stalls>1?false:null;best=0;if(stalls<2)gauge(2,9000);pv.src=file();pv.addEventListener('loadedmetadata',()=>{pv.currentTime=t},{once:true});pv.play().catch(()=>{})},3500)});
 ['playing','pause','emptied'].forEach(k=>pv.addEventListener(k,()=>clearTimeout(hold)));
 const show=i=>{cur=(i+list.length)%list.length;const f=list[cur];$('#pt').textContent=f.t;$('#ps').textContent=f.s;$('#nth').textContent=(cur+1)+' / '+list.length;

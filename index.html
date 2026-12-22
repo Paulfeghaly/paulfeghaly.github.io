@@ -342,7 +342,7 @@ const list=[{el:$('#reel'),n:phone?'cover-tall':'intro',t:'Showreel',s:phone?'Su
 let cur=0,from0=null;
 /* full quality, unless the connection is measured to be slow; if a film gets stuck it changes to the lighter file and goes on from the same moment */
 const HD=new Set('pilot flight cabin event couple terrace waves clouds beirut moments bike hills trail orbit climb model house street sheep'.split(' '));
-let quick=null,best=0,hd=false,hold=0;const file=()=>list[cur].n+(hd?'-hd':'')+'.mp4',net=navigator.connection,poor=()=>quick===false||!!net&&(net.saveData||/[23]g/.test(net.effectiveType||'')||net.downlink<5);
+let quick=null,best=0,hd=false,hold=0;const file=()=>list[cur].n+(hd?'-hd':'')+'.mp4',net=navigator.connection,poor=()=>quick===false||!!net&&(net.saveData||/[23]g/.test(net.effectiveType||'')||net.downlink<1.5);
 const gauge=(left,wait)=>setTimeout(()=>{if(quick!==null||poor())return;const t=performance.now();
   fetch('intro.mp4',{headers:{Range:'bytes=0-1199999'},cache:'no-store'}).then(r=>r.arrayBuffer()).then(b=>{best=Math.max(best,b.byteLength*8/1e6/((performance.now()-t)/1e3));if(best>8)quick=true;else if(left)gauge(left-1,6000);else quick=false}).catch(()=>{})},wait);gauge(2,2500);
 pv.addEventListener('waiting',()=>{clearTimeout(hold);if(hd)hold=setTimeout(()=>{if(!dlg.open||!hd||pv.readyState>2)return;const t=pv.currentTime;quick=hd=false;pv.src=file();pv.addEventListener('loadedmetadata',()=>{pv.currentTime=t},{once:true});pv.play().catch(()=>{})},2500)});

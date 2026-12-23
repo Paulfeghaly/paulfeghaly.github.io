@@ -29,7 +29,7 @@ video{display:block;width:100%}
 .txt{max-width:34em;color:var(--mute);font-size:clamp(17px,1.25vw,20px);text-wrap:pretty}
 .wrap{padding-inline:var(--gut)}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1.5px solid currentColor;border-radius:99px;background:#0b0c0f66;color:var(--ink);font:600 16px/1 "DM Sans",system-ui,Arial,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.pill:hover,.film:hover .tag{background:var(--lime);border-color:var(--lime);color:#0b0c0f}
+.pill:hover,.film:hover .tag,.rig:hover .tag{background:var(--lime);border-color:var(--lime);color:#0b0c0f}
 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -42,7 +42,8 @@ video{display:block;width:100%}
 .cap b{display:block;font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
 .cap small{display:block;margin-top:4px;color:var(--mute);font-size:15px;line-height:1.4}
 .arr{flex:none;width:17px;height:17px;margin-top:4px;color:var(--lime);transition:transform .25s}
-.film:hover .arr{transform:translate(4px,-4px)}
+.film:hover .arr,.rig:hover .arr{transform:translate(4px,-4px)}
+.rig{display:block;color:inherit;text-decoration:none}.screen img{display:block;width:100%;height:100%}
 </style></head><body>
 
 <style>
@@ -57,11 +58,11 @@ video{display:block;width:100%}
 .nav .pill{justify-self:end}
 .nav.onlime{background:none;color:#0b0c0f}.nav.onlime .logo b,.nav.onlime nav a:hover{color:#0b0c0f}
 .nav.onlime .pill{visibility:hidden}
-@media(max-width:999px){.nav{grid-template-columns:auto 1fr auto}.nav nav{justify-self:center;gap:18px}}@media(max-width:760px){.nav nav a:first-child{display:none}}
-@media(max-width:599px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 16px;font-size:15px}.logo{font-size:17px;gap:10px}}
+@media(max-width:999px){.nav{grid-template-columns:auto 1fr auto}.nav nav{justify-self:center;gap:18px}}@media(max-width:860px){.nav nav a:first-child{display:none}}
+@media(max-width:599px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 16px;font-size:15px}.logo{font-size:17px;gap:10px}}@media(max-width:350px){.logo span{display:none}}
 </style>
 <header class="nav" id="nav"><a class="logo" href="#top"><i>PF</i><span>Paul Feghaly <b>Films</b></span></a>
-<nav aria-label="Main"><a href="#work">Selected work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#work">Selected work</a><a href="#services">Services</a><a href="#about">About</a><a href="equipment.html">Equipment</a></nav>
 <a class="pill" href="#contact">Start a project</a></header>
 
 <style>
@@ -221,9 +222,20 @@ video{display:block;width:100%}
 <section class="wrap ch" id="about"><div class="split me">
 <div class="say"><p class="eye">03 / About</p><h2>Engineer by mind.<br>FPV pilot by passion.</h2>
 <p class="txt">I'm Paul Feghaly, an FPV pilot and drone cinematographer based in Lebanon. I'm also an engineer who works in hardware testing, and I bring the same care to planning a flight.</p>
-<p class="txt">I fly, edit and color grade the work myself.</p>
-<dl class="kit"><div><dt>Aerial camera</dt><dd>DJI Mavic 4 Pro</dd></div><div><dt>FPV</dt><dd>DJI Avata 2 and Beta 20 Pro, with DJI O4 Pro</dd></div><div><dt>Edit and color</dt><dd>DaVinci Resolve Studio</dd></div></dl></div>
+<p class="txt">I fly, edit and color grade the work myself, in DaVinci Resolve Studio.</p></div>
 <button class="film " type="button" data-film="pilot" style="--ar:9/16"><span class="screen"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="pilot.jpg" data-src="pilot-loop.mp4"></video><span class="pill tag">Watch film with sound</span></span><span class="cap"><span><b>Behind the goggles</b><small>What the drone sees, and me flying it</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></button>
+</div></section>
+
+<style>
+.rigs{grid-template-columns:minmax(0,1fr) min(70svh,40vw)}.rigs .say{padding-right:clamp(0px,4vw,72px)}.rig .tag{background:#0b0c0fd9}
+@media(min-width:600px) and (max-width:999px){.rigs{grid-template-columns:repeat(2,minmax(0,1fr))}.rigs h2{font-size:clamp(44px,8vw,78px)}}
+@media(max-width:599px){.rigs{grid-template-columns:minmax(0,1fr)}.rigs .say{padding:0}.rigs .kit{display:none}}
+</style>
+<section class="wrap ch" id="equipment"><div class="split rigs">
+<div class="say"><p class="eye">04 / Equipment</p><h2>What I fly.</h2>
+<p class="txt">One camera drone for smooth aerials, and two FPV drones for flights that follow the action.</p>
+<dl class="kit"><div><dt>Camera drone</dt><dd>DJI Mavic 4 Pro, with RC Pro 2</dd></div><div><dt>FPV</dt><dd>DJI Avata 2</dd></div><div><dt>Small FPV</dt><dd>BETAFPV Pavo20 Pro, with DJI O4 Pro</dd></div></dl></div>
+<a class="rig" href="equipment.html" style="--ar:1290/1712"><span class="screen"><img src="gear.jpg" srcset="gear-s.jpg 860w, gear.jpg 1290w" sizes="(max-width:599px) 93vw, (max-width:999px) 46vw, 40vw" width="1290" height="1712" loading="lazy" decoding="async" alt="My drones and gear laid out on a white surface, with the DJI Mavic 4 Pro in the middle"><span class="pill tag">See my equipment</span></span><span class="cap"><span><b>My equipment</b><small>Three drones, and what each one is for</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
 </div></section>
 </main>
 
@@ -239,7 +251,7 @@ video{display:block;width:100%}
 .foot a{display:inline-flex;align-items:center;min-height:44px}.foot span{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <footer id="contact"><div class="wrap">
-<p class="eye">04 / Start a project</p><h2>Where do we<br>fly next?</h2>
+<p class="eye">05 / Start a project</p><h2>Where do we<br>fly next?</h2>
 <div class="ask"><p>Send me the place, the date and how you'll use the video.</p>
 <a class="pill big" href="https://www.instagram.com/paul_feghaly/">Message @paul_feghaly on Instagram</a></div>
 <div class="foot"><span>Paul Feghaly Films, Lebanon</span><a href="#top">Back to the top</a></div>
@@ -286,7 +298,7 @@ const tend=()=>{due=0;const H=innerHeight,W=innerWidth;
   const c=contact.getBoundingClientRect().top;nav.classList.toggle('onlime',c<46);btn.classList.toggle('gone',c<H-20);btn.classList.toggle('mini',scrollY>H*.45)};
 const soon=()=>{if(!due)due=requestAnimationFrame(tend)};
 document.addEventListener('scroll',soon,{passive:true,capture:true});addEventListener('resize',soon);addEventListener('load',soon);
-document.addEventListener('visibilitychange',all);addEventListener('pageshow',soon);
+document.addEventListener('visibilitychange',all);addEventListener('pageshow',e=>{soon();if(e.persisted)all()});
 const btn=$('#still'),say=()=>{const t=still?'Play videos':'Pause videos';$('span',btn).textContent=t;btn.setAttribute('aria-label',t);btn.title=t;btn.classList.toggle('off',still)};say();
 btn.addEventListener('click',()=>{still=!still;say();all()});
 
@@ -301,7 +313,7 @@ if(!calm){if(mouse)addEventListener('pointermove',e=>{if(scrollY<innerHeight){wa
 const line=$('.level');hero.addEventListener('timeupdate',()=>line.style.setProperty('--at',(hero.currentTime/(hero.duration||1)).toFixed(4)));
 
 /* ---- cards tilt toward the pointer ---- */
-if(mouse&&!calm)cards.forEach(c=>{const s=$('.screen',c);if(c.closest('.fly')||c.classList.contains('wide'))return;
+if(mouse&&!calm)[...cards,$('.rig')].forEach(c=>{const s=$('.screen',c);if(c.closest('.fly')||c.classList.contains('wide'))return;
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();s.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');s.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*5+'deg')});
   c.addEventListener('pointerleave',()=>{s.style.removeProperty('--ry');s.style.removeProperty('--rx')})});
 

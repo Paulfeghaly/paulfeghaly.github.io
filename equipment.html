@@ -84,49 +84,40 @@ dt{color:var(--mute);font-size:15px}dd{margin-top:3px;font-size:clamp(17px,1.25v
 .nb{white-space:nowrap}.by{margin-top:14px;color:var(--mute);font-size:14px}.by a{display:inline-block;padding:4px 0}
 .by a:hover{color:var(--lime)}
 
-/* the big one: sky and landscape sink into the page, so the whole drone is there when the page opens */
-.top{position:relative;z-index:1}.mavic .pic{margin-top:clamp(-360px,-17.2vw,-60px)}
-.mavic .pic::before{content:"";position:absolute;inset:-1px 0 auto;height:44%;background:linear-gradient(#0b0c0f,#0b0c0fe0 34%,#0b0c0f85 62%,#0b0c0f00);pointer-events:none}
-.mavic .pic::after{content:"";position:absolute;inset:auto 0 -1px;height:44%;background:linear-gradient(#0b0c0f00,#0b0c0fbf 55%,#0b0c0f);pointer-events:none}
-.mavic .data{margin-top:clamp(-190px,-11vw,-64px)}
+/* all three are lit the same way on the page's own dark, so each one can bank as you scroll by */
+.top{position:relative;z-index:1}
+.unit{overflow:hidden;overflow:clip}.pic{margin-inline:auto}
+.pic img{transform:translateY(var(--y,0px)) rotate(var(--roll,0deg));will-change:transform}
+.mavic .pic{max-width:1760px;margin-top:clamp(-132px,-7.6vw,-20px)}.mavic .data{margin-top:clamp(-70px,-3vw,-8px)}
+.avata{margin-top:clamp(40px,9svh,120px)}.avata .pic{max-width:1500px}.avata .data{margin-top:clamp(-90px,-4vw,-10px)}
+.pavo{margin-top:clamp(50px,11svh,140px);padding-bottom:clamp(90px,17svh,190px)}.pavo .pic{width:min(52vw,740px)}.pavo .data{margin-top:clamp(-40px,-1.6vw,0px)}
 
-/* photographed on the page's own dark, so it can bank as you scroll by */
-.avata{margin-top:clamp(20px,6svh,90px);overflow:hidden;overflow:clip}
-.avata .pic{max-width:1500px;margin-inline:auto}
-.avata .pic img{transform:translateY(var(--y,0px)) rotate(var(--roll,0deg));will-change:transform}
-.avata .data{margin-top:clamp(-90px,-4vw,-10px)}
-
-/* the small one gets a small picture */
-.pavo{padding-block:clamp(90px,17svh,190px) clamp(90px,17svh,190px)}
-.pavo .data{grid-template-columns:min(46vw,760px) minmax(0,1fr);align-items:center}
-.pavo h2{font-size:clamp(44px,5.2vw,92px)}.pavo dl{margin-top:clamp(24px,4svh,40px)}
-
-@media(max-width:999px){.top{grid-template-columns:minmax(0,1fr)}.data,.pavo .data{grid-template-columns:minmax(0,1fr)}.data h2,.pavo h2{font-size:clamp(46px,10vw,96px)}}
-@media(max-width:599px){.top{gap:20px;padding-block:88px 34px}h1{font-size:21vw}.top .txt{padding:0}
-.mavic .pic{margin-top:-58px}.mavic .pic::before{height:40%}.mavic .pic::after{height:30%}.mavic .data{margin-top:-6px}.data h2,.pavo h2{font-size:13.2vw}.data{gap:26px}
-.avata{margin-top:64px}.avata .pic{margin-inline:-6vw}.avata .data{margin-top:4px}.pavo{padding-block:84px 96px}.pavo .pic{margin-inline:calc(var(--gut)*-1)}}
+@media(max-width:999px){.top{grid-template-columns:minmax(0,1fr)}.data{grid-template-columns:minmax(0,1fr)}.data h2{font-size:clamp(46px,10vw,96px)}}
+@media(max-width:599px){.top{gap:20px;padding-block:88px 0}h1{font-size:21vw}.top .txt{padding:0}
+.data h2{font-size:13.2vw}.data{gap:26px}.mavic .pic{margin:14px -7vw 0}.mavic .data{margin-top:0}
+.avata{margin-top:64px}.avata .pic{margin-inline:-6vw}.avata .data{margin-top:4px}.pavo{margin-top:64px;padding-bottom:96px}.pavo .pic{width:88vw}.pavo .data{margin-top:6px}}
 </style>
 <main>
 <header class="wrap top"><a class="back" href="./#equipment"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 8l6 6M2 8h13" fill="none" stroke="currentColor" stroke-width="2"/></svg>Back to the films</a>
 <h1>What I fly.</h1>
 <p class="txt">Three drones, from the biggest to the smallest.</p></header>
 
-<section class="unit mavic"><figure class="pic"><img src="kit-mavic.jpg" srcset="kit-mavic-s.jpg 1200w, kit-mavic.jpg 2400w" sizes="100vw" width="2400" height="1501" fetchpriority="high" alt="DJI Mavic 4 Pro hovering in front of a cloudy sky, its round camera with three lenses facing us"></figure>
+<section class="unit mavic"><figure class="pic"><img src="drone-mavic.jpg" srcset="drone-mavic-s.jpg 1300w, drone-mavic.jpg 2760w" sizes="(max-width:599px) 114vw, min(100vw,1760px)" width="2760" height="1070" fetchpriority="high" alt="DJI Mavic 4 Pro in flight, gray on a dark background, its round camera with three lenses facing us"></figure>
 <div class="wrap data"><div><p class="eye">Camera drone</p><h2>DJI<br>Mavic 4 Pro</h2>
 <p class="txt">For smooth, steady aerials, from wide landscapes to close detail on the long lens.</p></div>
 <div><dl><div><dt>Main camera</dt><dd>100 MP Hasselblad, 4/3 sensor</dd></div><div><dt>Lenses</dt><dd>28, 70 and 168 mm</dd></div><div><dt>Video</dt><dd>Up to 6K at 60 fps, HDR</dd></div><div><dt>Controller</dt><dd>DJI RC Pro 2 with a <span class="nb">7-inch</span> screen</dd></div></dl>
-<p class="by">Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DJI_-_Drohne_Mavic_4_Pro.JPG">C.Stadler/Bwag</a>, <a target="_blank" rel="noopener license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, edges darkened</p></div></div></section>
+<p class="by">Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DJI_-_Drohne_Mavic_4_Pro.JPG">C.Stadler/Bwag</a>, <a target="_blank" rel="noopener license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, drone cut out and relit on a dark background</p></div></div></section>
 
-<section class="unit avata"><figure class="pic"><img id="avata" src="kit-avata.jpg" srcset="kit-avata-s.jpg 1200w, kit-avata.jpg 2400w" sizes="(max-width:599px) 112vw, min(100vw,1500px)" width="2400" height="1458" alt="DJI Avata 2 from above, dark gray with orange accents and a round guard around each propeller"></figure>
+<section class="unit avata"><figure class="pic"><img src="drone-avata.jpg" srcset="drone-avata-s.jpg 1200w, drone-avata.jpg 2400w" sizes="(max-width:599px) 112vw, min(100vw,1500px)" width="2400" height="1458" alt="DJI Avata 2 from above, dark gray with orange accents and a round guard around each propeller"></figure>
 <div class="wrap data"><div><p class="eye">FPV drone</p><h2>DJI<br>Avata 2</h2>
 <p class="txt">For immersive flights, flown through goggles, that stay close to the action.</p></div>
 <div><dl><div><dt>Camera</dt><dd>1/1.3-inch sensor, 155° <span class="nb">ultra-wide</span></dd></div><div><dt>Video</dt><dd>Up to 4K at 60 fps, HDR</dd></div><div><dt>Weight</dt><dd>About 377 g</dd></div><div><dt>Propellers</dt><dd>Guarded all the way round</dd></div></dl>
 <p class="by">Photo: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DJI_QF3W4K_Avata_2_(4-12-2024).jpg">ZLEA</a>, <a target="_blank" rel="noopener license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, background darkened and colors corrected</p></div></div></section>
 
-<section class="unit pavo"><div class="wrap data"><figure class="pic"><img src="kit-pavo.jpg" width="1150" height="756" alt="My small black Pavo20 Pro on a white surface, beside one arm and propeller of the Mavic 4 Pro"></figure>
-<div><p class="eye">Small FPV drone</p><h2>BETAFPV<br>Pavo20 Pro</h2>
-<p class="txt">Small enough for rooms, doorways and narrow gaps. Here it is next to one arm of the Mavic.</p>
-<dl><div><dt>Camera</dt><dd>DJI O4 Air Unit Pro, 155° <span class="nb">ultra-wide</span></dd></div><div><dt>Video</dt><dd>Up to 4K at 120 fps</dd></div><div><dt>Weight</dt><dd>About 107 g without the battery</dd></div><div><dt>Propellers</dt><dd>2.2 inches, inside round guards</dd></div></dl></div></div></section>
+<section class="unit pavo"><figure class="pic"><img src="drone-pavo.jpg" srcset="drone-pavo-s.jpg 900w, drone-pavo.jpg 1640w" sizes="(max-width:599px) 88vw, min(52vw,740px)" width="1640" height="1577" alt="My BETAFPV Pavo20 Pro from above, dark gray with red battery wires, its antenna up and the camera at the front"></figure>
+<div class="wrap data"><div><p class="eye">Small FPV drone</p><h2>BETAFPV<br>Pavo20 Pro</h2>
+<p class="txt">Small enough for rooms, doorways and narrow gaps.</p></div>
+<div><dl><div><dt>Camera</dt><dd>DJI O4 Air Unit Pro, 155° <span class="nb">ultra-wide</span></dd></div><div><dt>Video</dt><dd>Up to 4K at 120 fps</dd></div><div><dt>Weight</dt><dd>About 107 g without the battery</dd></div><div><dt>Propellers</dt><dd>2.2 inches, inside round guards</dd></div></dl></div></div></section>
 </main>
 
 <style>
@@ -148,11 +139,12 @@ dt{color:var(--mute);font-size:15px}dd{margin-top:3px;font-size:clamp(17px,1.25v
 </div></footer>
 
 <script>{
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,nav=document.getElementById('nav'),contact=document.getElementById('contact'),drone=document.getElementById('avata');
-/* the Avata banks as it passes, with a little weight to it */
-let now=calm?0:-9,run=0;
-const want=()=>{const r=drone.parentNode.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/(innerHeight/2+r.height/2);return Math.max(-1,Math.min(1,p))};
-const fly=()=>{const p=want(),to=-9*p;now+=(to-now)*.07;drone.style.setProperty('--roll',now.toFixed(3)+'deg');drone.style.setProperty('--y',(now*-1.6).toFixed(2)+'px');run=Math.abs(to-now)>.01?requestAnimationFrame(fly):0};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,nav=document.getElementById('nav'),contact=document.getElementById('contact'),drones=[...document.querySelectorAll('.unit .pic img')].map((el,i)=>({el,now:calm?0:i%2?9:-9,k:i%2?-1:1}));
+/* every drone banks as it passes, with a little weight to it; the next one leans the other way */
+let run=0;
+const fly=()=>{let more=0;for(const d of drones){const r=d.el.parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;
+const p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/(innerHeight/2+r.height/2))),to=-9*p*d.k;d.now+=(to-d.now)*.07;
+d.el.style.setProperty('--roll',d.now.toFixed(3)+'deg');d.el.style.setProperty('--y',(-1.6*Math.abs(d.now)).toFixed(2)+'px');if(Math.abs(to-d.now)>.01)more=1}run=more?requestAnimationFrame(fly):0};
 const tick=()=>{nav.classList.toggle('onlime',contact.getBoundingClientRect().top<46);if(!calm&&!run)run=requestAnimationFrame(fly)};
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('pageshow',()=>{run=0;tick()});tick();
 /* came from the films: go straight back to the same place, without loading them again */

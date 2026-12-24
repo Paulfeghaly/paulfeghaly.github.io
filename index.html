@@ -58,8 +58,8 @@ video{display:block;width:100%}
 .nav .pill{justify-self:end}
 .nav.onlime{background:none;color:#0b0c0f}.nav.onlime .logo b,.nav.onlime nav a:hover{color:#0b0c0f}
 .nav.onlime .pill{visibility:hidden}
-@media(max-width:999px){.nav{grid-template-columns:auto 1fr auto}.nav nav{justify-self:center;gap:18px}}@media(max-width:860px){.nav nav a:first-child{display:none}}
-@media(max-width:599px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 16px;font-size:15px}.logo{font-size:17px;gap:10px}}@media(max-width:350px){.logo span{display:none}}
+@media(max-width:999px){.nav{grid-template-columns:auto 1fr auto}.nav nav{justify-self:center;gap:18px}}@media(max-width:860px){.nav nav a:first-child{display:none}}@media(max-width:700px){.nav nav a:nth-child(2){display:none}}
+@media(max-width:599px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.nav .pill{min-height:44px;padding:0 16px;font-size:15px}.logo{font-size:17px;gap:10px}}@media(max-width:374px){.nav .pill{padding:0 13px;font-size:14px}.logo{font-size:16px;gap:8px}}@media(max-width:350px){.logo span{display:none}}
 </style>
 <header class="nav" id="nav"><a class="logo" href="#top"><i>PF</i><span>Paul Feghaly <b>Films</b></span></a>
 <nav aria-label="Main"><a href="#work">Selected work</a><a href="#services">Services</a><a href="#about">About</a><a href="equipment.html">Equipment</a></nav>
@@ -227,16 +227,20 @@ video{display:block;width:100%}
 </div></section>
 
 <style>
-.rigs{grid-template-columns:minmax(0,1fr) min(70svh,40vw)}.rigs .say{padding-right:clamp(0px,4vw,72px)}.rig .tag{background:#0b0c0fd9}
-@media(min-width:600px) and (max-width:999px){.rigs{grid-template-columns:repeat(2,minmax(0,1fr))}.rigs h2{font-size:clamp(44px,8vw,78px)}}
-@media(max-width:599px){.rigs{grid-template-columns:minmax(0,1fr)}.rigs .say{padding:0}.rigs .kit{display:none}}
+.rigs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);gap:22px clamp(24px,6vw,110px);align-items:end}
+.rig{--ar:2600/1290;width:min(100%,166vh);width:min(100%,166svh);margin:clamp(14px,3svh,34px) auto 0}.rig .screen{background:none;overflow:visible}.rig picture{display:contents}.rig .tag{background:#0b0c0fd9}.rig .cap{display:none}
+.rigs~.kit{margin-top:clamp(18px,3.4svh,38px)}.by{margin-top:clamp(20px,3svh,32px);color:var(--mute);font-size:14px}.by a{display:inline-block;padding:4px 0}.by a:hover{color:var(--lime)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.rig .screen{animation:near linear both;animation-timeline:view();animation-range:entry 0% cover 46%}@keyframes near{from{scale:.8}to{scale:1}}}}
+@media(max-width:999px){.rigs{grid-template-columns:minmax(0,1fr)}.rigs~.kit{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:58px}.rig .tag{bottom:-28px}}
+@media(max-width:599px){.rig{--ar:1300/1780;width:auto;margin:6px calc(var(--gut)*-1) 0}.rig .tag{bottom:22px}.rig .cap{display:flex;margin-inline:var(--gut)}.rigs~.kit{display:none}}
 </style>
-<section class="wrap ch" id="equipment"><div class="split rigs">
-<div class="say"><p class="eye">04 / Equipment</p><h2>What I fly.</h2>
-<p class="txt">One camera drone for smooth aerials, and two FPV drones for flights that follow the action.</p>
-<dl class="kit"><div><dt>Camera drone</dt><dd>DJI Mavic 4 Pro, with RC Pro 2</dd></div><div><dt>FPV</dt><dd>DJI Avata 2</dd></div><div><dt>Small FPV</dt><dd>BETAFPV Pavo20 Pro, with DJI O4 Pro</dd></div></dl></div>
-<a class="rig" href="equipment.html" style="--ar:1290/1712"><span class="screen"><img src="gear.jpg" srcset="gear-s.jpg 860w, gear.jpg 1290w" sizes="(max-width:599px) 93vw, (max-width:999px) 46vw, 40vw" width="1290" height="1712" loading="lazy" decoding="async" alt="My drones and gear laid out on a white surface, with the DJI Mavic 4 Pro in the middle"><span class="pill tag">See my equipment</span></span><span class="cap"><span><b>My equipment</b><small>Three drones, and what each one is for</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
-</div></section>
+<section class="wrap ch" id="equipment"><div class="rigs">
+<div><p class="eye">04 / Equipment</p><h2>What I fly.</h2></div>
+<p class="txt">One camera drone for smooth aerials, and two FPV drones for flights that follow the action.</p></div>
+<a class="rig" href="equipment.html"><span class="screen"><picture><source media="(max-width:599px)" srcset="drones-phone-s.jpg 800w, drones-phone.jpg 1300w" sizes="100vw" width="1300" height="1780"><img src="drones.jpg" srcset="drones-s.jpg 1400w, drones.jpg 2600w" sizes="min(94vw,166vh)" width="2600" height="1290" loading="lazy" decoding="async" alt="My three drones in the air together on a dark background: DJI Avata 2, DJI Mavic 4 Pro and BETAFPV Pavo20 Pro"></picture><span class="pill tag">See my equipment</span></span><span class="cap"><span><b>My equipment</b><small>Three drones, and what each one is for</small></span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+<dl class="kit"><div><dt>FPV</dt><dd>DJI Avata 2</dd></div><div><dt>Camera drone</dt><dd>DJI Mavic 4 Pro, with RC Pro 2</dd></div><div><dt>Small FPV</dt><dd>BETAFPV Pavo20 Pro, with DJI O4 Pro</dd></div></dl>
+<p class="by">Photos: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DJI_-_Drohne_Mavic_4_Pro.JPG">C.Stadler/Bwag</a>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DJI_QF3W4K_Avata_2_(4-12-2024).jpg">ZLEA</a> and <a target="_blank" rel="noopener" href="https://www.printables.com/model/1563232-betaflight-pavo20-dji-o4-pro-gps-canopy">Lizzard440</a>, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cut out, retouched and combined</p>
+</section>
 </main>
 
 <style>
